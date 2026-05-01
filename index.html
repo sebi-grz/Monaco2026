@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>🏔️ GRC Feltre Ext. 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f0f4ff;
+  --blue: #0033a0;
+  --blue2: #0052cc;
+  --blue3: #002880;
+  --white: #ffffff;
+  --cream: #eef2ff;
+  --text: #0a1628;
+  --muted: #6b7fa3;
+  --border: #c0ccee;
+  --green: #007a3d;
+  --amber: #d48800;
+  --orange: #cc4400;
+  --red: #b80000;
+  --purple: #5500bb;
+  --r: 14px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Barlow', sans-serif;
+  min-height: 100vh;
+  padding-bottom: 75px;
+}
+
+/* SPLASH */
+#splash {
+position: fixed; inset: 0;
+background: linear-gradient(160deg, var(–blue3), var(–blue2));
+display: flex; flex-direction: column;
+align-items: center; justify-content: center;
+z-index: 9999;
+transition: opacity 0.6s;
+}
+.splash-icon { font-size: 4.5rem; animation: bob 0.7s ease-in-out infinite alternate; }
+.splash-title {
+font-family: ‘Anton’, sans-serif;
+font-size: 2.2rem;
+color: #ffd700;
+letter-spacing: 3px;
+text-align: center;
+margin-top: 14px;
+padding: 0 20px;
+text-shadow: 0 3px 12px rgba(0,0,0,0.4);
+}
+.splash-sub {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 600;
+font-size: 0.75rem;
+color: rgba(255,255,255,0.55);
+letter-spacing: 4px;
+text-transform: uppercase;
+margin-top: 6px;
+}
+@keyframes bob { from{transform:translateY(0)} to{transform:translateY(-14px)} }
+
+/* HEADER */
+header {
+background: linear-gradient(135deg, var(–blue3) 0%, var(–blue) 60%, var(–blue2) 100%);
+padding: 14px 16px 12px;
+position: sticky; top: 0; z-index: 200;
+box-shadow: 0 4px 18px rgba(0,40,128,0.35);
+overflow: hidden;
+}
+.hatch {
+position: absolute; inset: 0;
+background: repeating-linear-gradient(
+45deg, transparent, transparent 8px,
+rgba(255,255,255,0.04) 8px, rgba(255,255,255,0.04) 9px
+);
+pointer-events: none;
+}
+.header-inner { position: relative; z-index: 1; }
+.club-line {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 700;
+font-size: 0.62rem;
+letter-spacing: 2px;
+color: rgba(255,255,255,0.5);
+text-transform: uppercase;
+margin-bottom: 6px;
+}
+.header-row {
+display: flex;
+justify-content: space-between;
+align-items: flex-end;
+}
+.app-title {
+font-family: ‘Anton’, sans-serif;
+font-size: 2rem;
+color: #fff;
+line-height: 1;
+letter-spacing: 1px;
+}
+.app-title em { color: #ffd700; font-style: normal; }
+.header-right { text-align: right; }
+.clock {
+font-family: ‘Bebas Neue’, sans-serif;
+font-size: 1.6rem;
+color: #fff;
+letter-spacing: 4px;
+line-height: 1;
+}
+.day-pill {
+display: inline-block;
+background: #ffd700;
+color: #000;
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 900;
+font-size: 0.6rem;
+letter-spacing: 1.5px;
+text-transform: uppercase;
+padding: 3px 9px;
+border-radius: 20px;
+margin-top: 3px;
+}
+
+/* GOAL */
+.goal-wrap {
+background: var(–blue);
+padding: 12px 16px 14px;
+box-shadow: 0 3px 12px rgba(0,40,128,0.25);
+}
+.goal-row {
+display: flex; justify-content: space-between; align-items: baseline;
+margin-bottom: 7px;
+}
+.goal-lbl {
+font-family: ‘Barlow Condensed’, sans-serif;
+font-weight: 700; font-size: 0.7rem;
+letter-spacing: 2px; text-transform: uppercase;
+color: rgba(255,255,255,0.65);
+}
+.goal-num {
+font-family: ‘Anton’, sans-serif;
+font-size: 1.15rem; color: #ffd700; letter-spacing: 1px;
+}
+.goal-track {
+height: 11px;
+background: rgba(255,255,255,0.18);
+border-radius: 6px; overflow: hidden;
+}
+.goal-fill {
+height: 100%;
+background: linear-gradient(90deg,#ffd700,#fffb00);
+border-radius: 6px;
+transition: width 0.7s cubic-bezier(.34,1.56,.64,1);
+position: relative;
+}
+.goal-fill::after {
+content:‘🍺’; position:absolute; right:-9px; top:50%;
+transform:translateY(-50%); font-size:13px;
+}
+.goal-stats {
+display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin-top: 10px;
+}
+.gs {
+background: rgba(255,255,255,0.1);
+border: 1px solid rgba(255,255,255,0.15);
+border-radius: 10px; padding: 7px 5px; text-align: center;
+}
+.gsv { font-family:‘Bebas Neue’,sans-serif; font-size:1.1rem; color:#ffd700; letter-spacing:0.5px; }
+.gsl { font-size:0.56rem; color:rgba(255,255,255,0.55); text-transform:uppercase; letter-spacing:1px; margin-top:1px; }
+
+/* TABS */
+.tabs {
+display: flex;
+background: var(–white);
+border-bottom: 2px solid var(–border);
+position: sticky; top: 95px; z-index: 100;
+box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+.tab {
+flex: 1; padding: 11px 4px;
+font-family: ‘Barlow Condensed’, sans-serif; font-weight: 700;
+font-size: 0.78rem; letter-spacing: 1px; text-transform: uppercase;
+color: var(–muted); cursor: pointer; text-align: center;
+border-bottom: 3px solid transparent; margin-bottom: -2px;
+transition: all 0.2s; user-select: none;
+}
+.tab.active { color: var(–blue); border-bottom-color: var(–blue); background: var(–cream); }
+
+/* VIEWS */
+.view { display: none; padding: 14px 12px; }
+.view.active { display: block; }
+.sec {
+font-family: ‘Barlow Condensed’, sans-serif; font-weight: 700;
+font-size: 0.66rem; letter-spacing: 3px; color: var(–muted);
+text-transform: uppercase; margin-bottom: 10px; margin-top: 20px;
+}
+.sec:first-child { margin-top: 0; }
+
+/* FRIEND CARDS */
+.friends-grid { display: flex; flex-direction: column; gap: 10px; }
+.fcard {
+background: var(–white);
+border: 1.5px solid var(–border);
+border-radius: var(–r);
+overflow: hidden;
+box-shadow: 0 2px 8px rgba(0,40,128,0.07);
+}
+.fcard.s-sobrio   { border-left: 4px solid var(–green); }
+.fcard.s-allegro  { border-left: 4px solid var(–amber); }
+.fcard.s-brillo   { border-left: 4px solid var(–orange); }
+.fcard.s-alticcio { border-left: 4px solid var(–red); }
+.fcard.s-ubriaco  { border-left: 4px solid var(–red); }
+.fcard.s-fusibile { border-left: 4px solid var(–purple); animation: fuse-border 0.4s infinite alternate; }
+@keyframes fuse-border {
+from { border-left-color: var(–purple); }
+to   { border-left-color: #ff00ff; }
+}
+
+.fcard-head {
+display: flex; align-items: center; justify-content: space-between;
+padding: 12px 14px 9px; cursor: pointer; user-select: none;
+}
+.fcard-l { display: flex; align-items: center; gap: 10px; }
+.favatar {
+width: 40px; height: 40px; border-radius: 50%;
+background: var(–blue); display: flex; align-items: center; justify-content: center;
+font-family: ‘Barlow Condensed’, sans-serif; font-weight: 900; font-size: 0.9rem;
+color: #fff; flex-shrink: 0;
+}
+.fname { font-family:‘Barlow Condensed’,sans-serif; font-weight:900; font-size:1.05rem; }
+.fmeta { font-size:0.68rem; color:var(–muted); margin-top:1px; }
+.fcard-r { text-align: right; flex-shrink: 0; }
+.bv { font-family:‘Anton’,sans-serif; font-size:1.3rem; letter-spacing:1px; }
+.bv.s-sobrio   { color:var(–green); }
+.bv.s-allegro  { color:var(–amber); }
+.bv.s-brillo   { color:var(–orange); }
+.bv.s-alticcio { color:var(–red); }
+.bv.s-ubriaco  { color:var(–red); }
+.bv.s-fusibile { color:var(–purple); animation:fuse-text 0.3s infinite alternate; }
+@keyframes fuse-text { from{color:var(–purple)} to{color:#ff00ff} }
+.bsub { font-size:0.65rem; color:var(–muted); margin-top:1px; }
+
+.fbar-wrap { padding: 0 14px 2px; }
+.fbar-bg { height:3px; background:var(–border); border-radius:2px; overflow:hidden; }
+.fbar-fill { height:100%; border-radius:2px; transition:width 0.5s; }
+
+/* DETAIL */
+.fdetail { display:none; padding:10px 14px 14px; flex-direction:column; gap:12px; border-top:1px solid var(–border); }
+.fdetail.open { display:flex; }
+
+.cat-label {
+font-family:‘Barlow Condensed’,sans-serif; font-weight:700;
+font-size:0.63rem; letter-spacing:2px; color:var(–muted);
+text-transform:uppercase; margin-bottom:5px; margin-top:4px;
+}
+.drink-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+.drink-grid.cols2 { grid-template-columns:repeat(2,1fr); }
+.dbtn {
+background:var(–cream); border:1.5px solid var(–border); border-radius:10px;
+color:var(–text); cursor:pointer; padding:9px 5px; text-align:center;
+font-family:‘Barlow Condensed’,sans-serif; font-weight:600; font-size:0.8rem;
+display:flex; flex-direction:column; align-items:center; gap:2px;
+transition:all 0.1s; user-select:none;
+}
+.dbtn:active { transform:scale(0.91); background:var(–border); border-color:var(–blue); }
+.dem { font-size:1.2rem; line-height:1; }
+.dkcal { color:var(–muted); font-size:0.62rem; }
+
+.fstats { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+.fsb {
+background:var(–cream); border:1px solid var(–border); border-radius:9px;
+padding:7px 5px; text-align:center;
+}
+.fsv { font-family:‘Bebas Neue’,sans-serif; font-size:1rem; color:var(–blue); }
+.fsl { font-size:0.57rem; color:var(–muted); text-transform:uppercase; letter-spacing:1px; margin-top:1px; }
+
+.status-chip {
+border-radius:8px; padding:8px 12px; text-align:center;
+font-family:‘Barlow Condensed’,sans-serif; font-weight:700; font-size:0.9rem; letter-spacing:1px;
+}
+.status-chip.s-sobrio   { background:#e6f7ee; color:var(–green); border:1px solid #a8e6c0; }
+.status-chip.s-allegro  { background:#fff8e1; color:#a06000; border:1px solid #fde68a; }
+.status-chip.s-brillo   { background:#fff0e6; color:var(–orange); border:1px solid #ffccaa; }
+.status-chip.s-alticcio { background:#ffe6e6; color:var(–red); border:1px solid #ffaaaa; }
+.status-chip.s-ubriaco  { background:#ffe0e0; color:var(–red); border:1px solid #ff8888; }
+.status-chip.s-fusibile { background:#f0e0ff; color:var(–purple); border:1px solid #cc88ff; animation:fuse-bg 0.4s infinite alternate; }
+@keyframes fuse-bg { from{background:#f0e0ff} to{background:#e0c8ff} }
+
+.log-wrap { max-height:120px; overflow-y:auto; }
+.log-row {
+display:flex; justify-content:space-between; align-items:center;
+padding:5px 8px; background:var(–cream); border-radius:7px; margin-bottom:4px;
+font-size:0.77rem; border:1px solid var(–border);
+}
+.log-l { display:flex; gap:6px; align-items:center; }
+.log-t { color:var(–muted); font-size:0.67rem; }
+.ldel { background:none; border:none; color:var(–muted); cursor:pointer; font-size:0.85rem; padding:2px 6px; border-radius:5px; }
+.ldel:active { color:var(–red); }
+
+/* CLASSIFICA */
+.rank-list { display:flex; flex-direction:column; gap:8px; }
+.rank-row {
+display:flex; align-items:center; gap:10px;
+background:var(–white); border:1.5px solid var(–border); border-radius:var(–r);
+padding:12px 14px; box-shadow:0 2px 6px rgba(0,40,128,0.06);
+}
+.rpos { font-family:‘Anton’,sans-serif; font-size:1.5rem; width:30px; text-align:center; color:var(–muted); }
+.rpos.gold{color:#ffd700} .rpos.silver{color:#aaa} .rpos.bronze{color:#cd7f32}
+.rinfo { flex:1; }
+.rname { font-family:‘Barlow Condensed’,sans-serif; font-weight:900; font-size:1rem; }
+.rsub  { font-size:0.67rem; color:var(–muted); margin-top:1px; }
+.rbar-bg { height:4px; background:var(–border); border-radius:2px; overflow:hidden; margin-top:5px; }
+.rbar-fill { height:100%; background:linear-gradient(90deg,var(–blue),var(–blue2)); border-radius:2px; }
+.rltr { font-family:‘Anton’,sans-serif; font-size:1.2rem; color:var(–blue); }
+.rbac { font-size:0.65rem; color:var(–muted); text-align:right; margin-top:2px; }
+
+/* CALORIE */
+.cal-list { display:flex; flex-direction:column; gap:8px; }
+.cal-row {
+display:flex; align-items:center; gap:10px;
+background:var(–white); border:1.5px solid var(–border); border-radius:var(–r);
+padding:12px 14px; box-shadow:0 2px 6px rgba(0,40,128,0.06);
+}
+.cname { flex:1; font-family:‘Barlow Condensed’,sans-serif; font-weight:900; font-size:1rem; }
+.cval  { font-family:‘Anton’,sans-serif; font-size:1.1rem; color:var(–orange); }
+.csub  { font-size:0.63rem; color:var(–muted); text-align:right; margin-top:2px; }
+
+/* BOTTOM */
+.bot {
+position:fixed; bottom:0; left:0; right:0;
+background:var(–white); border-top:2px solid var(–border);
+display:flex; gap:8px; padding:10px 12px; z-index:300;
+box-shadow:0 -4px 18px rgba(0,40,128,0.1);
+}
+.bbt {
+flex:1; border:none; border-radius:10px; cursor:pointer;
+font-family:‘Barlow Condensed’,sans-serif; font-weight:700;
+font-size:0.9rem; letter-spacing:1px; padding:12px 8px;
+transition:all 0.1s;
+}
+.bbt:active{transform:scale(0.95)}
+.bbt-blue{background:var(–blue);color:#fff}
+.bbt-ghost{background:var(–cream);color:var(–text);border:1.5px solid var(–border)}
+.bbt-red{background:#fff0f0;color:var(–red);border:1.5px solid #ffcccc}
+
+/* TOAST */
+.toast {
+position:fixed; bottom:78px; left:50%;
+transform:translateX(-50%) translateY(60px);
+background:var(–blue); color:#fff;
+font-family:‘Barlow Condensed’,sans-serif; font-weight:700;
+font-size:0.92rem; letter-spacing:1px;
+padding:10px 20px; border-radius:50px;
+transition:transform 0.35s cubic-bezier(.34,1.56,.64,1);
+z-index:999; white-space:nowrap;
+box-shadow:0 4px 20px rgba(0,40,128,0.4);
+max-width:90vw; text-align:center;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-thumb{background:var(–border);border-radius:2px}
+@supports(padding-bottom:env(safe-area-inset-bottom)){
+.bot{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+body{padding-bottom:calc(75px + env(safe-area-inset-bottom))}
+}
+</style>
+
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-icon">⚡</div>
+  <div class="splash-title">GRC FELTRE EXT.</div>
+  <div class="splash-sub">Monaco · 1–3 Maggio 2026</div>
+</div>
+
+<header>
+  <div class="hatch"></div>
+  <div class="header-inner">
+    <div class="club-line">🏔️ Gruppo Ricreativo Circ. I Feltre Ext. 2018</div>
+    <div class="header-row">
+      <div class="app-title">Monaco<br><em>2026</em></div>
+      <div class="header-right">
+        <div class="clock" id="clock">00:00</div>
+        <div class="day-pill" id="dayPill">1 Maggio</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="goal-wrap">
+  <div class="goal-row">
+    <div class="goal-lbl">🏆 Obiettivo Gruppo — 100 Litri</div>
+    <div class="goal-num"><span id="goalL">0.0</span> / 100 L</div>
+  </div>
+  <div class="goal-track">
+    <div class="goal-fill" id="goalBar" style="width:0%"></div>
+  </div>
+  <div class="goal-stats">
+    <div class="gs"><div class="gsv" id="gsBirre">0</div><div class="gsl">Drink</div></div>
+    <div class="gs"><div class="gsv" id="gsManca">100L</div><div class="gsl">Manca</div></div>
+    <div class="gs"><div class="gsv" id="gsKcal">0</div><div class="gsl">kcal</div></div>
+    <div class="gs"><div class="gsv" id="gsMedia">0.0L</div><div class="gsl">Media</div></div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('amici')">🍺 Amici</div>
+  <div class="tab" onclick="switchTab('top')">🏆 Top</div>
+  <div class="tab" onclick="switchTab('cal')">🔥 Cal.</div>
+</div>
+
+<div class="view active" id="view-amici">
+  <div class="sec">Tocca per aprire e aggiungere drink</div>
+  <div class="friends-grid" id="friendsList"></div>
+</div>
+
+<div class="view" id="view-top">
+  <div class="sec">Chi beve di più</div>
+  <div class="rank-list" id="rankList"></div>
+</div>
+
+<div class="view" id="view-cal">
+  <div class="sec">Calorie da alcol (~7 kcal/g)</div>
+  <div class="cal-list" id="calList"></div>
+</div>
+
+<div class="bot">
+  <button class="bbt bbt-ghost" onclick="exportData()">📋 Export</button>
+  <button class="bbt bbt-red"   onclick="resetAll()">🗑 Reset</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── DATI FISSI ───────────────────────────────────────────────────────────
+const AMICI_DEF = [
+  {id:1,  name:'Ebu',      age:39, h:175, w:75,  g:'M'},
+  {id:2,  name:'Cri',      age:38, h:185, w:80,  g:'M'},
+  {id:3,  name:'Giorgino', age:42, h:175, w:75,  g:'M'},
+  {id:4,  name:'Scott',    age:38, h:170, w:62,  g:'M'},
+  {id:5,  name:'Campi',    age:38, h:182, w:84,  g:'M'},
+  {id:6,  name:'Ceppo',    age:38, h:173, w:87,  g:'M'},
+  {id:7,  name:'Arboit',   age:38, h:180, w:84,  g:'M'},
+  {id:8,  name:'Buddino',  age:35, h:192, w:104, g:'M'},
+  {id:9,  name:'Zanni',    age:41, h:172, w:65,  g:'M'},
+  {id:10, name:'Piero',    age:39, h:180, w:105, g:'M'},
+];
+
+// bac75 = incremento BAC per uomo 75kg (tabelle ACI/Polizia)
+// scalato per peso reale: bac_reale = bac75 * (75 / peso)
+const DRINKS = [
+  {id:'b1',  cat:'birra',    name:'Maß 1L',       e:'🍺', L:1.0,  bac75:0.60, k:430},
+  {id:'b05', cat:'birra',    name:'0,5L',          e:'🍺', L:0.5,  bac75:0.30, k:215},
+  {id:'b033',cat:'birra',    name:'0,33L',         e:'🍺', L:0.33, bac75:0.20, k:142},
+  {id:'b03', cat:'birra',    name:'0,3L',          e:'🍺', L:0.3,  bac75:0.18, k:129},
+  {id:'b02', cat:'birra',    name:'0,2L',          e:'🍺', L:0.2,  bac75:0.12, k:86 },
+  {id:'s05', cat:'sidro',    name:'Sidro 0,5L',    e:'🍏', L:0.5,  bac75:0.22, k:210},
+  {id:'s03', cat:'sidro',    name:'Sidro 0,3L',    e:'🍏', L:0.3,  bac75:0.13, k:126},
+  {id:'vm',  cat:'cocktail', name:'Vodka Martini', e:'🍸', L:0.06, bac75:0.18, k:140},
+  {id:'gt',  cat:'cocktail', name:'Gin Tonic',     e:'🍹', L:0.2,  bac75:0.16, k:170},
+];
+
+// ─── STATO ───────────────────────────────────────────────────────────────
+let friends = [];
+
+function save() {
+  try { localStorage.setItem('grc26', JSON.stringify(friends)); } catch(e){}
+}
+function load() {
+  try {
+    const raw = localStorage.getItem('grc26');
+    if (raw) {
+      const saved = JSON.parse(raw);
+      friends = AMICI_DEF.map(def => {
+        const s = saved.find(x => x.id === def.id);
+        return { ...def, log: s?.log||[], open: s?.open||false };
+      });
+    } else {
+      friends = AMICI_DEF.map(d => ({...d, log:[], open:false}));
+    }
+  } catch(e) {
+    friends = AMICI_DEF.map(d => ({...d, log:[], open:false}));
+  }
+  save();
+}
+
+// ─── FORMULA WATSON + WIDMARK ─────────────────────────────────────────────
+// Watson (uomo): TBW = 2.447 - 0.09516*age + 0.1074*height_cm + 0.3362*weight_kg
+// r = TBW / weight
+// BAC (‰) = (alc_g / (weight * r)) * 100  poi si sottrae 0.015‰/ora di smaltimento
+function calcBAC(f) {
+  // Valori riferimento per 75kg, scalati per peso reale
+  // Smaltimento: 0.015‰/ora
+  let bac = 0;
+  f.log.forEach(e => {
+    const d    = DRINKS.find(x => x.id === e.drinkId);
+    if (!d) return;
+    const ageH = (Date.now() - e.time) / 3_600_000;
+    const bac0 = d.bac75 * (75 / f.w);
+    bac += Math.max(0, bac0 - 0.015 * ageH);
+  });
+  return Math.round(bac * 100) / 100;
+}
+
+function status(bac) {
+  if (bac < 0.5) return 's-sobrio';
+  if (bac < 1.0) return 's-allegro';
+  if (bac < 1.5) return 's-brillo';
+  if (bac < 2.0) return 's-alticcio';
+  if (bac < 2.5) return 's-ubriaco';
+  return 's-fusibile';
+}
+function label(bac) {
+  if (bac < 0.5) return '😊 Sobrio';
+  if (bac < 1.0) return '😄 Allegro';
+  if (bac < 1.5) return '🍺 Brillo';
+  if (bac < 2.0) return '🥴 Alticcio';
+  if (bac < 2.5) return '🥵 Ubriaco';
+  return '⚡ SE HE REUELTO EL FUSIBILE';
+}
+function barColor(s) {
+  return {
+    's-sobrio':'#007a3d','s-allegro':'#d48800','s-brillo':'#cc4400',
+    's-alticcio':'#b80000','s-ubriaco':'#b80000','s-fusibile':'#5500bb'
+  }[s]||'#aaa';
+}
+
+function totals(f) {
+  let L=0,k=0;
+  f.log.forEach(e => { const d=DRINKS.find(x=>x.id===e.drinkId); if(d){L+=d.L;k+=d.k;} });
+  return { L:Math.round(L*1000)/1000, k:Math.round(k) };
+}
+
+// ─── CLOCK ───────────────────────────────────────────────────────────────
+const DAYS = {'2026-05-01':'1 Maggio — Andata','2026-05-02':'2 Maggio — Monaco','2026-05-03':'3 Maggio — Ritorno'};
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent =
+    String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  document.getElementById('dayPill').textContent =
+    DAYS[now.toISOString().slice(0,10)] || now.toLocaleDateString('it-IT',{day:'numeric',month:'long'});
+}
+setInterval(updateClock, 10000); updateClock();
+
+// ─── GOAL ────────────────────────────────────────────────────────────────
+function updateGoal() {
+  let tL=0,tK=0,tD=0;
+  friends.forEach(f=>{ const t=totals(f); tL+=t.L; tK+=t.k; tD+=f.log.length; });
+  tL = Math.round(tL*100)/100;
+  document.getElementById('goalL').textContent = tL.toFixed(1);
+  document.getElementById('goalBar').style.width = Math.min(100,(tL/100)*100)+'%';
+  document.getElementById('gsBirre').textContent = tD;
+  document.getElementById('gsManca').textContent = Math.max(0,100-tL).toFixed(1)+'L';
+  document.getElementById('gsKcal').textContent = tK>9999?(tK/1000).toFixed(1)+'k':tK;
+  document.getElementById('gsMedia').textContent = friends.length?(tL/friends.length).toFixed(1)+'L':'0L';
+}
+
+// ─── RENDER AMICI ─────────────────────────────────────────────────────────
+function renderFriends() {
+  const list = document.getElementById('friendsList');
+  list.innerHTML = '';
+  friends.forEach(f => {
+    const bac = calcBAC(f);
+    const st  = status(bac);
+    const lbl = label(bac);
+    const t   = totals(f);
+    const bp  = Math.min(100,(bac/3)*100);
+    const bc  = barColor(st);
+    const sobMin = bac>0 ? Math.round((bac/0.015)*60) : 0;
+    const sob = sobMin>0 ? (sobMin>=60?Math.floor(sobMin/60)+'h'+(sobMin%60>0?(sobMin%60)+'m':''):sobMin+'m') : '—';
+
+    const logHTML = [...f.log].reverse().map((e,ri)=>{
+      const idx = f.log.length-1-ri;
+      const d   = DRINKS.find(x=>x.id===e.drinkId);
+      const t   = new Date(e.time).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+      return `<div class="log-row"><div class="log-l"><span>${d?.e||'🍺'}</span><span>${d?.name||'?'}</span></div>
+        <div style="display:flex;gap:8px;align-items:center"><span class="log-t">${t}</span>
+        <button class="ldel" onclick="removeLog(${f.id},${idx})">✕</button></div></div>`;
+    }).join('');
+
+    const drinkHTML = [
+      { label:'🍺 Birra',    ids:['b1','b05','b033','b03','b02'], cols:3 },
+      { label:'🍏 Sidro',    ids:['s05','s03'],                   cols:2 },
+      { label:'🍸 Cocktail', ids:['vm','gt'],                     cols:2 },
+    ].map(cat => {
+      const items = DRINKS.filter(d=>cat.ids.includes(d.id));
+      return `<div class="cat-label">${cat.label}</div>
+        <div class="drink-grid${cat.cols===2?' cols2':''}">
+          ${items.map(d=>`<button class="dbtn" onclick="addDrink(${f.id},'${d.id}')">
+            <span class="dem">${d.e}</span><span>${d.name}</span>
+            <span class="dkcal">${d.k}kcal</span></button>`).join('')}
+        </div>`;
+    }).join('');
+
+    const card = document.createElement('div');
+    card.className = `fcard ${st}`;
+    card.innerHTML = `
+      <div class="fcard-head" onclick="toggleOpen(${f.id})">
+        <div class="fcard-l">
+          <div class="favatar">${f.name.slice(0,2).toUpperCase()}</div>
+          <div>
+            <div class="fname">${f.name}</div>
+            <div class="fmeta">${f.h}cm · ${f.w}kg · ${f.age}a · ${t.L.toFixed(2)}L · ${f.log.length}🍺</div>
+          </div>
+        </div>
+        <div class="fcard-r">
+          <div class="bv ${st}">${bac.toFixed(2)}‰</div>
+          <div class="bsub">${lbl.split(' ').slice(1).join(' ')}</div>
+        </div>
+      </div>
+      <div class="fbar-wrap">
+        <div class="fbar-bg"><div class="fbar-fill" style="width:${bp}%;background:${bc}"></div></div>
+      </div>
+      <div class="fdetail ${f.open?'open':''}">
+        <div class="fstats">
+          <div class="fsb"><div class="fsv">${t.L.toFixed(2)}</div><div class="fsl">Litri</div></div>
+          <div class="fsb"><div class="fsv">${f.log.length}</div><div class="fsl">Drink</div></div>
+          <div class="fsb"><div class="fsv">${t.k}</div><div class="fsl">kcal</div></div>
+          <div class="fsb"><div class="fsv" style="font-size:0.82rem">${sob}</div><div class="fsl">Sobrio</div></div>
+        </div>
+        <div class="status-chip ${st}">${lbl}</div>
+        <div>${drinkHTML}</div>
+        ${f.log.length>0?`<div><div class="cat-label">📋 Cronologia (${f.log.length})</div><div class="log-wrap">${logHTML}</div></div>`:''}
+      </div>`;
+    list.appendChild(card);
+  });
+}
+
+// ─── RENDER TOP ───────────────────────────────────────────────────────────
+function renderTop() {
+  const sorted = [...friends].map(f=>({f,t:totals(f),bac:calcBAC(f)})).sort((a,b)=>b.t.L-a.t.L);
+  const maxL   = sorted[0]?.t.L || 1;
+  const list   = document.getElementById('rankList');
+  list.innerHTML = '';
+  sorted.forEach(({f,t,bac},i)=>{
+    const medal    = i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1;
+    const posClass = i===0?'gold':i===1?'silver':i===2?'bronze':'';
+    const pct      = (t.L/maxL)*100;
+    const row = document.createElement('div');
+    row.className = 'rank-row';
+    row.innerHTML = `
+      <div class="rpos ${posClass}">${medal}</div>
+      <div class="rinfo">
+        <div class="rname">${f.name}</div>
+        <div class="rsub">${f.log.length} drink · ${t.k}kcal · ${label(bac)}</div>
+        <div class="rbar-bg"><div class="rbar-fill" style="width:${pct}%"></div></div>
+      </div>
+      <div>
+        <div class="rltr">${t.L.toFixed(2)}L</div>
+        <div class="rbac">${bac.toFixed(2)}‰</div>
+      </div>`;
+    list.appendChild(row);
+  });
+}
+
+// ─── RENDER CALORIE ───────────────────────────────────────────────────────
+function renderCal() {
+  const sorted = [...friends].map(f=>({f,t:totals(f)})).sort((a,b)=>b.t.k-a.t.k);
+  const list   = document.getElementById('calList');
+  list.innerHTML = '';
+  sorted.forEach(({f,t})=>{
+    const row = document.createElement('div');
+    row.className = 'cal-row';
+    row.innerHTML = `
+      <div class="favatar">${f.name.slice(0,2).toUpperCase()}</div>
+      <div class="cname">${f.name}</div>
+      <div>
+        <div class="cval">${t.k} kcal</div>
+        <div class="csub">${t.L.toFixed(2)}L · ~${(t.k/800).toFixed(1)} 🍕</div>
+      </div>`;
+    list.appendChild(row);
+  });
+}
+
+// ─── AZIONI ───────────────────────────────────────────────────────────────
+function addDrink(friendId, drinkId) {
+  const f = friends.find(x=>x.id===friendId);
+  const d = DRINKS.find(x=>x.id===drinkId);
+  if (!f||!d) return;
+  f.log.push({drinkId, time:Date.now()});
+  save(); renderAll();
+  const bac = calcBAC(f);
+  if (bac >= 2.5) showToast(`⚡ ${f.name} — SE HE REUELTO EL FUSIBILE!!`);
+  else showToast(`${d.e} +${d.name} per ${f.name} (${bac.toFixed(2)}‰)`);
+}
+
+function removeLog(friendId, idx) {
+  const f = friends.find(x=>x.id===friendId);
+  if (!f) return;
+  f.log.splice(idx,1); save(); renderAll();
+}
+
+function toggleOpen(friendId) {
+  const f = friends.find(x=>x.id===friendId);
+  if (!f) return;
+  f.open = !f.open; save(); renderAll();
+}
+
+// ─── TABS ─────────────────────────────────────────────────────────────────
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.classList.toggle('active',['amici','top','cal'][i]===name);
+  });
+  document.querySelectorAll('.view').forEach(v=>{
+    v.classList.toggle('active',v.id==='view-'+name);
+  });
+  renderAll();
+}
+
+// ─── RENDER ALL ───────────────────────────────────────────────────────────
+function renderAll() { updateGoal(); renderFriends(); renderTop(); renderCal(); }
+setInterval(renderAll, 60000);
+
+// ─── EXPORT ───────────────────────────────────────────────────────────────
+function exportData() {
+  let txt = `🏔️ GRC FELTRE EXT. 2018 — Monaco 2026\n${new Date().toLocaleString('it-IT')}\n${'═'.repeat(44)}\n\n`;
+  const sorted = [...friends].map(f=>({f,t:totals(f),bac:calcBAC(f)})).sort((a,b)=>b.t.L-a.t.L);
+  let tL=0;
+  sorted.forEach(({f,t,bac},i)=>{
+    tL+=t.L;
+    txt+=`${i+1}. ${f.name} — ${t.L.toFixed(3)}L · ${f.log.length} drink · ${t.k}kcal · BAC:${bac.toFixed(3)}‰\n`;
+    f.log.forEach(e=>{
+      const d=DRINKS.find(x=>x.id===e.drinkId);
+      txt+=`   • ${d?.name||'?'} ${new Date(e.time).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}\n`;
+    });
+    txt+='\n';
+  });
+  txt+=`${'─'.repeat(44)}\nTOTALE: ${tL.toFixed(2)}L / 100L\n`;
+  txt+=tL>=100?'🏆 OBIETTIVO RAGGIUNTO! PROST!! 🍺🍺🍺\n':`Mancano ancora ${(100-tL).toFixed(1)}L!\n`;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));
+  a.download=`grc-monaco-${new Date().toLocaleDateString('it-IT').replace(/\//g,'-')}.txt`;
+  a.click(); showToast('Report esportato! 📋');
+}
+
+// ─── RESET ────────────────────────────────────────────────────────────────
+function resetAll() {
+  if (!confirm('⚠️ Azzerare tutti i drink?\n(I profili degli amici restano)')) return;
+  friends.forEach(f=>{f.log=[];f.open=false;}); save(); renderAll();
+  showToast('Reset! Nuova gita, Prost! 🍺');
+}
+
+// ─── TOAST ────────────────────────────────────────────────────────────────
+let tTmo;
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(tTmo); tTmo=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────
+window.addEventListener('load',()=>{
+  load(); renderAll();
+  setTimeout(()=>{
+    const s=document.getElementById('splash');
+    s.style.opacity='0';
+    setTimeout(()=>s.style.display='none',600);
+  },1800);
+});
+</script>
+
+</body>
+</html>
